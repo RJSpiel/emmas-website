@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Booking | Blooming & Flourishing Florals</title>
+  <meta name="description" content="Send an inquiry to Blooming & Flourishing Florals — custom bouquets, bloom bar events, and wedding florals in Olympia, WA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Blooming & Flourishing Florals Logo" class="nav-logo-img" />
+        <span class="nav-logo-text">
+          Blooming &amp; Flourishing Florals
+          <span class="logo-tag">Thoughtfully Arranged. Beautifully Yours.</span>
+        </span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="weddings.html">Weddings</a></li>
+        <li><a href="bloom-bars.html">Bloom Bars</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow fade-up">Let's Connect</span>
+      <h1 class="fade-up delay-1">Contact &amp; Booking</h1>
+      <p class="fade-up delay-2">Fill out the form below and we'll get back to you within 24 hours. We can't wait to create something beautiful together!</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT MAIN ===== -->
+  <section class="contact-main">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- ===== INQUIRY FORM ===== -->
+        <div class="contact-form-wrap fade-up">
+          <span class="eyebrow">Inquiry Form</span>
+          <h2>Tell Us About Your Order</h2>
+          <p>Whether it's a single bouquet or a full wedding package — we'd love to hear from you.</p>
+
+          <!-- Thank-you message (hidden by default) -->
+          <div id="formThankyou" style="display:none;background:var(--green-light);border-radius:var(--radius-lg);padding:2.5rem;text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:1rem;">🌸</div>
+            <h3 style="color:var(--green-dark);margin-bottom:0.75rem;">Thank You!</h3>
+            <p style="color:var(--gray);margin:0;">Your inquiry has been received! We'll be in touch within 24 hours. In the meantime, follow along on Instagram <a href="https://instagram.com/BloomingandFlourishingFlorals" style="color:var(--green-dark);font-weight:700;">@BloomingandFlourishingFlorals</a>.</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+
+            <!-- Name & Email -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <!-- Phone & Event Date -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="(360) 000-0000" />
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Event Date</label>
+                <input type="date" id="eventDate" name="eventDate" />
+              </div>
+            </div>
+
+            <!-- Event Type -->
+            <div class="form-group">
+              <label for="eventType">Event / Order Type *</label>
+              <select id="eventType" name="eventType" required>
+                <option value="" disabled selected>Select an option...</option>
+                <option value="Custom Bouquet">Custom Bouquet</option>
+                <option value="Standard Bouquet">Standard Bouquet (Shop)</option>
+                <option value="Bloom Bar">Bloom Bar Rental</option>
+                <option value="Wedding">Wedding Florals</option>
+                <option value="Other">Other / Not Sure Yet</option>
+              </select>
+            </div>
+
+            <!-- Wedding-specific fields (shown dynamically) -->
+            <div id="weddingFields" class="wedding-section" style="display:none;">
+              <h4>🌸 Wedding Details</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="venueLocation">Venue Location</label>
+                  <input type="text" id="venueLocation" name="venueLocation" placeholder="City, Venue Name" />
+                </div>
+                <div class="form-group">
+                  <label for="guestCount">Approximate Guest Count</label>
+                  <input type="number" id="guestCount" name="guestCount" placeholder="e.g. 80" min="1" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ceremonyFlorals">Ceremony Florals Needed?</label>
+                  <select id="ceremonyFlorals" name="ceremonyFlorals">
+                    <option value="">Please select...</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="unsure">Not Sure Yet</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="receptionFlorals">Reception Florals Needed?</label>
+                  <select id="receptionFlorals" name="receptionFlorals">
+                    <option value="">Please select...</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="unsure">Not Sure Yet</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="pinterestLink">Pinterest Inspiration Board (optional)</label>
+                <input type="url" id="pinterestLink" name="pinterestLink" placeholder="https://pinterest.com/your-board" />
+              </div>
+            </div>
+
+            <!-- Budget -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="budget">Approximate Budget</label>
+                <select id="budget" name="budget">
+                  <option value="" disabled selected>Select a range...</option>
+                  <option value="Under $50">Under $50</option>
+                  <option value="$50 – $100">$50 – $100</option>
+                  <option value="$100 – $250">$100 – $250</option>
+                  <option value="$250 – $500">$250 – $500</option>
+                  <option value="$500 – $1,000">$500 – $1,000</option>
+                  <option value="$1,000+">$1,000+</option>
+                  <option value="Not Sure">Not Sure Yet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="delivery">Delivery or Pickup?</label>
+                <select id="delivery" name="delivery">
+                  <option value="" disabled selected>Select an option...</option>
+                  <option value="Pickup">Pickup</option>
+                  <option value="Delivery">Delivery</option>
+                  <option value="Either">Either Works</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Floral Style & Color -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="floralStyle">Floral Style</label>
+                <select id="floralStyle" name="floralStyle">
+                  <option value="" disabled selected>Select a style...</option>
+                  <option value="Romantic & Lush">Romantic &amp; Lush</option>
+                  <option value="Rustic & Natural">Rustic &amp; Natural</option>
+                  <option value="Modern & Minimal">Modern &amp; Minimal</option>
+                  <option value="Bold & Colorful">Bold &amp; Colorful</option>
+                  <option value="Soft & Pastel">Soft &amp; Pastel</option>
+                  <option value="Mix It Up">Mix It Up / Surprise Me!</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="colorPalette">Color Palette</label>
+                <input type="text" id="colorPalette" name="colorPalette" placeholder="e.g. Blush, white, sage green" />
+              </div>
+            </div>
+
+            <!-- Vase option -->
+            <div class="form-group">
+              <label for="vaseOption">Would you like to add a vase? (+$5)</label>
+              <select id="vaseOption" name="vaseOption">
+                <option value="No">No thanks, wrapped is perfect</option>
+                <option value="Yes">Yes, please add a vase (+$5)</option>
+              </select>
+            </div>
+
+            <!-- Inspiration & Notes -->
+            <div class="form-group">
+              <label for="inspiration">Inspiration Photos / Additional Notes</label>
+              <textarea id="inspiration" name="inspiration" placeholder="Describe your vision, share a link to inspiration photos, or tell us anything else we should know!"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;font-size:1rem;padding:1rem;">
+              Send My Inquiry 🌸
+            </button>
+
+            <p style="font-size:0.8rem;color:var(--gray);text-align:center;margin-top:1rem;">
+              We respond within 24 hours. For urgent orders, call or text <a href="tel:3607011789" style="color:var(--green-dark);font-weight:700;">(360) 701-1789</a>.
+            </p>
+          </form>
+        </div>
+
+        <!-- ===== CONTACT INFO ===== -->
+        <div class="fade-right delay-2">
+          <div class="contact-info-card">
+            <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">Get in Touch</span>
+            <h3>Contact Information</h3>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon">✉</div>
+              <div class="contact-detail-text">
+                <strong>Email</strong>
+                <span><a href="mailto:bloomingandflourishingflorals@gmail.com" style="color:var(--charcoal);transition:color 0.3s;" onmouseover="this.style.color='var(--green-dark)'" onmouseout="this.style.color='var(--charcoal)'">bloomingandflourishingflorals@gmail.com</a></span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon">☎</div>
+              <div class="contact-detail-text">
+                <strong>Phone / Text</strong>
+                <span><a href="tel:3607011789" style="color:var(--charcoal);transition:color 0.3s;" onmouseover="this.style.color='var(--green-dark)'" onmouseout="this.style.color='var(--charcoal)'">(360) 701-1789</a></span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📸</div>
+              <div class="contact-detail-text">
+                <strong>Instagram</strong>
+                <span><a href="https://instagram.com/BloomingandFlourishingFlorals" target="_blank" rel="noopener" style="color:var(--charcoal);transition:color 0.3s;" onmouseover="this.style.color='var(--green-dark)'" onmouseout="this.style.color='var(--charcoal)'">@BloomingandFlourishingFlorals</a></span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📍</div>
+              <div class="contact-detail-text">
+                <strong>Location</strong>
+                <span>Olympia, WA<br><small style="color:var(--gray);">Serving Olympia to Seattle &amp; beyond</small></span>
+              </div>
+            </div>
+
+            <div class="contact-detail" style="margin-bottom:0;">
+              <div class="contact-detail-icon">⏱</div>
+              <div class="contact-detail-text">
+                <strong>Response Time</strong>
+                <span>Within 24 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ordering tips -->
+          <div style="background:var(--pink-light);border-radius:var(--radius-lg);padding:1.75rem;margin-top:1.5rem;">
+            <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">📅 Ordering Tips</span>
+            <ul style="color:var(--gray);font-size:0.9rem;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;">
+              <li>🌸 <strong>Best availability:</strong> Order at least 1 week ahead</li>
+              <li>⚡ <strong>Rush orders:</strong> Same-day orders welcome (rush pricing may apply)</li>
+              <li>💌 <strong>Custom orders:</strong> Allow 3–5 days for special requests</li>
+              <li>🚗 <strong>Service area:</strong> Olympia up to Seattle — ask about travel!</li>
+            </ul>
+          </div>
+
+          <!-- FAQ link -->
+          <div style="background:var(--green-light);border-radius:var(--radius-lg);padding:1.5rem;margin-top:1.5rem;text-align:center;">
+            <p style="color:var(--green-dark);font-size:0.92rem;margin-bottom:0.75rem;">Have a quick question?</p>
+            <a href="faq.html" class="btn btn-outline-green" style="font-size:0.82rem;padding:0.65rem 1.5rem;">View FAQs →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAP ===== -->
+  <section class="map-embed">
+    <div class="container">
+      <div class="section-header fade-up" style="margin-bottom:2rem;">
+        <span class="eyebrow">Find Us</span>
+        <h2 style="color:var(--green-dark);">Based in Olympia, WA</h2>
+        <p style="color:var(--gray);">Serving the greater Olympia area — from downtown to Seattle and everywhere in between.</p>
+      </div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d86869.47291862878!2d-122.96997!3d47.0378699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x549174e173a5a261%3A0x2deb99b9e7c72e66!2sOlympia%2C%20WA!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Blooming & Flourishing Florals — Olympia, WA"
+        class="fade-up delay-1">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Blooming &amp; Flourishing Florals</div>
+          <div class="footer-brand-tag">Thoughtfully Arranged. Beautifully Yours.</div>
+          <p class="footer-desc">Bringing community together through flowers, creativity, and meaningful moments. Serving Olympia, WA and beyond.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/BloomingandFlourishingFlorals" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="weddings.html">Weddings</a></li>
+            <li><a href="bloom-bars.html">Bloom Bars</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">✉</span><span>bloomingandflourishingflorals@gmail.com</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">☎</span><span>(360) 701-1789</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span>Olympia, WA</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">⏱</span><span>Response within 24 hours</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Blooming &amp; Flourishing Florals. All rights reserved.</span>
+        <span>Made with love in Olympia, WA 🌸</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
